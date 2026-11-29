@@ -1,0 +1,17 @@
+#!/bin/bash
+name=$(hostname -s)
+cat > /var/www/html/index.html <<HTML
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>LAMP</title>
+</head>
+<body>
+  <h1>Группа LAMP</h1>
+  <p>Страницу отдала машина $${name}.</p>
+  <p>Картинка из Object Storage.</p>
+  <img src="${picture_url}" alt="picture">
+</body>
+</html>
+HTML

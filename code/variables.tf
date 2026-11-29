@@ -20,3 +20,21 @@ variable "default_zone" {
 variable "ssh_key" {
   type        = string
 }
+
+variable "service_account_name" {
+  type        = string
+  description = "Existing service account used by Terraform and the instance group"
+  default     = "sa-terraform"
+}
+
+variable "bucket_name" {
+  type        = string
+  description = "Globally unique Object Storage bucket name"
+  default     = "potapchuk-sergey-20261129"
+}
+
+variable "lamp_image_id" {
+  type        = string
+  description = "LAMP image from the assignment"
+  default     = "fd827b91d99psvq5fjit"
+}
