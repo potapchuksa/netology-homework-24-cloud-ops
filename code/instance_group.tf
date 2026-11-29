@@ -102,6 +102,8 @@ resource "yandex_compute_instance_group" "lamp-group" {
     unhealthy_threshold = 2
   }
 
+  # Встроенная целевая группа у instance group одна. Её занимает сетевой балансировщик.
+  # Адреса для Application Load Balancer собираются отдельно в alb.tf.
   load_balancer {
     target_group_name = "lamp-target-group"
   }
